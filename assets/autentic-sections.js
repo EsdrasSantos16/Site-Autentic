@@ -16,7 +16,7 @@
   };
 
   const services = [
-    ["Projetos de arquitetura corporativa", "architecture"],
+    ["Pavimentação e drenagem", "floor", "#projects"],
     ["Locação de máquinas", "machinery", "#equipment"],
     ["Reforma de escritório", "renovation"],
     ["Gestão de obra", "management"],
