@@ -1,0 +1,7 @@
+.local/
+.agents/
+.replit
+replit.nix
+node_modules/
+.env
+.DS_Store
