@@ -373,3 +373,13 @@ footer.autentic-footer-redesign .border-t {
     font-size: 2rem;
   }
 }
+/* Menu do topo: em telas médias (tablet e notebook pequeno) o logo encostava no menu */
+@media (min-width: 768px) and (max-width: 1023px) {
+  nav.fixed > .container > .md\:flex { display: none !important; }
+  nav.fixed .md\:hidden { display: block !important; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  nav.fixed > .container { gap: 1.5rem; }
+  nav.fixed > .container > .md\:flex { gap: 1.25rem; }
+  nav.fixed > .container > div:first-child img { height: 2rem; }
+}

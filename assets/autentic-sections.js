@@ -17,7 +17,7 @@
 
   const services = [
     ["Projetos de arquitetura corporativa", "architecture"],
-    ["Locação de máquinas", "machinery"],
+    ["Locação de máquinas", "machinery", "#equipment"],
     ["Reforma de escritório", "renovation"],
     ["Gestão de obra", "management"],
     ["Pintura externa e interna", "painting"],
@@ -27,20 +27,20 @@
   ];
 
   const projects = [
-    ["Pintura", "/attached_assets/image_1787677242332.png", "Pintura"],
-    ["Fiscalização", "/attached_assets/image_1787677293786.png", "Fiscalização"],
-    ["Instalações Hidrossanitárias", "/attached_assets/image_1787677355625.png", "Instalações"],
-    ["Execução de muro pré-moldado", "/assets/image_1781540858510-qYZpFHcx.png", "Obras civis"],
-    ["Execução de muro de arrimo", "/assets/image_1781549533358-Bo37IM5-.png", "Obras civis"],
-    ["Escada em concreto armado", "/assets/image_1781540873034-N9WNdpkP.png", "Obras civis"],
-    ["Execução de baldrame", "/assets/image_1781540889930-BYaxwSt8.png", "Obras civis"],
-    ["Execução de alvenaria", "/assets/image_1781540937156-BxhlV5aZ.png", "Obras civis"],
-    ["Instalações elétricas", "/assets/image_1781550103135-Co0wGSK7.png", "Instalações"],
-    ["Acabamento em louças e metais", "/attached_assets/image_1787676685105.png", "Acabamento"],
-    ["Recapeamento Asfáltico", ["/attached_assets/image_1787677420883.png", "/assets/recapeamento-1.png", "/assets/recapeamento-2.png"], "Pavimentação"],
-    ["Execução de Piso Industrial em Concreto", ["/attached_assets/image_1787677523491.png", "/attached_assets/image_1787677568550.png"], "Pisos industriais"],
-    ["Execução de Piso Industrial de Alta Resistência com Acabamento em Côrundum", "/attached_assets/image_1787678944970.png", "Pisos industriais"],
-    ["Execução de rede de drenagem pluvial com instalação de galerias e caixas de inspeção", ["/attached_assets/image_1788276430299.png", "/attached_assets/image_1788276492785.png", "/attached_assets/image_1788276532080.png"], "Drenagem"]
+    ["Pintura", "/attached_assets/image_1787677242332.webp", "Pintura"],
+    ["Fiscalização", "/attached_assets/image_1787677293786.webp", "Fiscalização"],
+    ["Instalações Hidrossanitárias", "/attached_assets/image_1787677355625.webp", "Instalações"],
+    ["Execução de muro pré-moldado", "/assets/image_1781540858510-qYZpFHcx.webp", "Obras civis"],
+    ["Execução de muro de arrimo", "/assets/image_1781549533358-Bo37IM5-.webp", "Obras civis"],
+    ["Escada em concreto armado", "/assets/image_1781540873034-N9WNdpkP.webp", "Obras civis"],
+    ["Execução de baldrame", "/assets/image_1781540889930-BYaxwSt8.webp", "Obras civis"],
+    ["Execução de alvenaria", "/assets/image_1781540937156-BxhlV5aZ.webp", "Obras civis"],
+    ["Instalações elétricas", "/assets/image_1781550103135-Co0wGSK7.webp", "Instalações"],
+    ["Acabamento em louças e metais", "/attached_assets/image_1787676685105.webp", "Acabamento"],
+    ["Recapeamento Asfáltico", ["/attached_assets/image_1787677420883.webp", "/assets/recapeamento-1.webp"], "Pavimentação"],
+    ["Execução de Piso Industrial em Concreto", ["/attached_assets/image_1787677523491.webp", "/attached_assets/image_1787677568550.webp"], "Pisos industriais"],
+    ["Execução de Piso Industrial de Alta Resistência com Acabamento em Corundum", "/attached_assets/image_1787678944970.webp", "Pisos industriais"],
+    ["Execução de rede de drenagem pluvial com instalação de galerias e caixas de inspeção", ["/attached_assets/image_1788276430299.webp", "/attached_assets/image_1788276492785.webp", "/attached_assets/image_1788276532080.webp"], "Drenagem"]
   ];
 
   function renderServices(section) {
@@ -54,7 +54,7 @@
         '</header>' +
         '<div class="autentic-services-grid">' +
           services.map(function (item) {
-            return '<article class="autentic-service-item"><div class="autentic-service-icon">' + icons[item[1]] + '</div><h3>' + item[0] + '</h3><a class="autentic-service-link" href="#projects">Saiba mais</a></article>';
+            return '<article class="autentic-service-item"><div class="autentic-service-icon">' + icons[item[1]] + '</div><h3>' + item[0] + '</h3><a class="autentic-service-link" href="' + (item[2] || "#projects") + '">Saiba mais</a></article>';
           }).join("") +
         '</div>' +
       '</div>';
