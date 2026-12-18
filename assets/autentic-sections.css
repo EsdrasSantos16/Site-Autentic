@@ -464,3 +464,9 @@ body { font-family: "Montserrat", sans-serif; }
   #home > .absolute.inset-0.z-0::after { opacity: .2; }
   #home > .absolute.inset-0.z-0 img { object-position: center; filter: none; }
 }
+
+/* Botões "Pedir orçamento" alinhados na mesma altura em todos os cartões */
+#equipment div:has(> div > .autentic-equipment-cta) { display: flex; flex-direction: column; }
+#equipment div:has(> .autentic-equipment-cta) { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+#equipment .autentic-equipment-cta { margin-top: auto; }
+#equipment div:has(> .autentic-equipment-cta) > p { margin-bottom: 1.5rem; }
