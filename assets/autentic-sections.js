@@ -27,20 +27,20 @@
   ];
 
   const projects = [
-    ["Pintura", "/attached_assets/image_1787677242332.webp", "Pintura"],
-    ["Fiscalização", "/attached_assets/image_1787677293786.webp", "Fiscalização"],
-    ["Instalações Hidrossanitárias", "/attached_assets/image_1787677355625.webp", "Instalações"],
-    ["Execução de muro pré-moldado", "/assets/image_1781540858510-qYZpFHcx.webp", "Obras civis"],
-    ["Execução de muro de arrimo", "/assets/image_1781549533358-Bo37IM5-.webp", "Obras civis"],
+    ["Recapeamento asfáltico", ["/attached_assets/image_1787677420883.webp", "/assets/recapeamento-1.webp"], "Pavimentação", "Boa Vista/RR"],
+    ["Rede de drenagem pluvial com galerias e caixas de inspeção", ["/attached_assets/image_1788276430299.webp", "/attached_assets/image_1788276492785.webp", "/attached_assets/image_1788276532080.webp"], "Drenagem"],
+    ["Piso industrial em concreto", ["/attached_assets/image_1787677523491.webp", "/attached_assets/image_1787677568550.webp"], "Pisos industriais"],
+    ["Piso industrial de alta resistência com acabamento em corundum", "/attached_assets/image_1787678944970.webp", "Pisos industriais"],
+    ["Muro de arrimo", "/assets/image_1781549533358-Bo37IM5-.webp", "Obras civis"],
+    ["Muro pré-moldado", "/assets/image_1781540858510-qYZpFHcx.webp", "Obras civis"],
+    ["Fundação em baldrame", "/assets/image_1781540889930-BYaxwSt8.webp", "Obras civis"],
     ["Escada em concreto armado", "/assets/image_1781540873034-N9WNdpkP.webp", "Obras civis"],
-    ["Execução de baldrame", "/assets/image_1781540889930-BYaxwSt8.webp", "Obras civis"],
-    ["Execução de alvenaria", "/assets/image_1781540937156-BxhlV5aZ.webp", "Obras civis"],
+    ["Alvenaria", "/assets/image_1781540937156-BxhlV5aZ.webp", "Obras civis"],
+    ["Instalações hidrossanitárias", "/attached_assets/image_1787677355625.webp", "Instalações"],
     ["Instalações elétricas", "/assets/image_1781550103135-Co0wGSK7.webp", "Instalações"],
     ["Acabamento em louças e metais", "/attached_assets/image_1787676685105.webp", "Acabamento"],
-    ["Recapeamento Asfáltico", ["/attached_assets/image_1787677420883.webp", "/assets/recapeamento-1.webp"], "Pavimentação"],
-    ["Execução de Piso Industrial em Concreto", ["/attached_assets/image_1787677523491.webp", "/attached_assets/image_1787677568550.webp"], "Pisos industriais"],
-    ["Execução de Piso Industrial de Alta Resistência com Acabamento em Corundum", "/attached_assets/image_1787678944970.webp", "Pisos industriais"],
-    ["Execução de rede de drenagem pluvial com instalação de galerias e caixas de inspeção", ["/attached_assets/image_1788276430299.webp", "/attached_assets/image_1788276492785.webp", "/attached_assets/image_1788276532080.webp"], "Drenagem"]
+    ["Pintura interna e externa", "/attached_assets/image_1787677242332.webp", "Pintura"],
+    ["Fiscalização de obra", "/attached_assets/image_1787677293786.webp", "Fiscalização"]
   ];
 
   function renderServices(section) {
@@ -50,7 +50,7 @@
         '<header class="autentic-section-header">' +
           '<p class="autentic-section-kicker">Sólida experiência e conhecimento técnico</p>' +
           '<h2 class="autentic-section-heading">Nossos serviços</h2>' +
-          '<p class="autentic-section-intro">Soluções completas para transformar espaços corporativos e residenciais com planejamento, cuidado e qualidade em cada etapa.</p>' +
+          '<p class="autentic-section-intro">Da terraplenagem ao acabamento: pavimentação, drenagem, obras civis, reformas e locação de máquinas, com planejamento e qualidade em cada etapa.</p>' +
         '</header>' +
         '<div class="autentic-services-grid">' +
           services.map(function (item) {
@@ -82,7 +82,7 @@
               '<img class="autentic-project-image" src="' + images[0] + '" alt="' + item[0] + '" loading="lazy">' +
               (images.length > 1 ? '<button class="autentic-gallery-arrow autentic-gallery-prev" type="button" aria-label="Imagem anterior">‹</button><button class="autentic-gallery-arrow autentic-gallery-next" type="button" aria-label="Próxima imagem">›</button><span class="autentic-gallery-count">1 / ' + images.length + '</span>' : '') +
               '</div>';
-            return '<article class="autentic-project-card" data-category="' + item[2] + '" data-gallery=\'' + JSON.stringify(images) + '\'>' + gallery + '<div class="autentic-project-content"><span class="autentic-project-tag">' + item[2] + '</span><h3>' + item[0] + '</h3></div></article>';
+            return '<article class="autentic-project-card" data-category="' + item[2] + '" data-gallery=\'' + JSON.stringify(images) + '\'>' + gallery + '<div class="autentic-project-content"><span class="autentic-project-tag">' + item[2] + '</span><h3>' + item[0] + '</h3><p class="autentic-project-location">' + (item[3] || 'Manaus/AM') + '</p></div></article>';
           }).join("") +
         '</div>' +
       '</div>';
