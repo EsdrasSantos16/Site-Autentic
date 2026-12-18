@@ -397,3 +397,60 @@ footer.autentic-footer-redesign .border-t {
   }
   div:has(> .autentic-quote-box) > .bg-primary { display: none; }
 }
+
+/* Identidade visual oficial: cores #243525 / #586844 / #989898 / #F2F2F2 e fonte Montserrat */
+:root, .dark {
+  --background: 124 19% 9%;
+  --card: 124 19% 12%;
+  --popover: 124 19% 11%;
+  --secondary: 124 19% 17%;
+  --muted: 124 19% 14%;
+  --border: 124 19% 19%;
+  --input: 124 19% 19%;
+  --card-border: 124 19% 19%;
+  --popover-border: 124 19% 19%;
+  --primary: 85 21% 34%;
+  --accent: 85 21% 34%;
+  --ring: 85 21% 34%;
+  --muted-foreground: 0 0% 60%;
+  --app-font-sans: "Montserrat", sans-serif;
+}
+body { font-family: "Montserrat", sans-serif; }
+/* textos em verde sobre fundo escuro: tom mais claro do mesmo verde, para ler bem */
+.text-primary { color: hsl(85 24% 52%) !important; }
+
+/* Foto do topo com o filtro verde da marca */
+#home .absolute.inset-0.z-0::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #243525;
+  mix-blend-mode: color;
+  opacity: .35;
+  z-index: 5;
+  pointer-events: none;
+}
+#home .absolute.inset-0.z-0 img { object-position: 60% center; filter: brightness(1.15); }
+
+/* Botão "Pedir orçamento" em cada máquina */
+.autentic-equipment-cta {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: .7rem 1.4rem;
+  background: #586844;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.autentic-equipment-cta:hover { background: #46553a; }
+
+/* "Ver mais obras" */
+.autentic-projects-more { text-align: center; margin-top: 2.5rem; }
+.autentic-projects-more[hidden] { display: none; }
+
+/* Missão e Visão dentro de "Nossa empresa" */
+.autentic-mission-grid { margin-top: 4rem; }
+@media (max-width: 767px) { .autentic-mission-grid { margin-top: 3rem; gap: 1.5rem !important; } .autentic-mission-grid > div { padding: 1.75rem !important; } }

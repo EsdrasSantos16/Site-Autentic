@@ -96,11 +96,30 @@
           filter.classList.toggle("is-active", active);
           filter.setAttribute("aria-pressed", active ? "true" : "false");
         });
-        cards.forEach(function (card) {
-          card.hidden = category !== "Todas" && card.dataset.category !== category;
-        });
+        showAll = category !== "Todas";
+        applyLimit(category);
       });
     });
+    let showAll = false;
+    const LIMITE = 6;
+    const more = document.createElement("div");
+    more.className = "autentic-projects-more";
+    more.innerHTML = '<button type="button" class="autentic-project-filter is-active">Ver mais obras</button>';
+    section.querySelector(".autentic-section-inner").appendChild(more);
+    function applyLimit(category) {
+      let shown = 0;
+      cards.forEach(function (card) {
+        const match = category === "Todas" || card.dataset.category === category;
+        shown += match ? 1 : 0;
+        card.hidden = !match || (!showAll && shown > LIMITE);
+      });
+      more.hidden = showAll || shown <= LIMITE;
+    }
+    more.querySelector("button").addEventListener("click", function () {
+      showAll = true;
+      applyLimit("Todas");
+    });
+    applyLimit("Todas");
     section.querySelectorAll(".autentic-project-card[data-gallery]").forEach(function (card) {
       const images = JSON.parse(card.dataset.gallery);
       if (images.length < 2) return;
@@ -132,6 +151,40 @@
     document.body.insertAdjacentHTML("beforeend", '<a class="autentic-whatsapp-float" href="https://wa.me/5592995047888?text=' + message + '" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Autentic North pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12.4 12.4 0 0 0-10.7 18.7L3.8 28.3l6.3-1.5A12.5 12.5 0 1 0 16 3.5Z"/><path d="M11.8 10.2c.3-.4.6-.4 1-.3l1 .1c.3 0 .5.2.6.6l.5 1.5c.1.3 0 .6-.2.8l-.7.8c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.2 2.4.7.4 1.2.6 1.5.7.2 0 .4 0 .6-.2l.9-1c.2-.2.5-.3.8-.2l1.5.7c.3.1.5.3.5.6l-.1 1.1c0 .4-.2.7-.6.9-.5.3-1.2.4-2 .2-1.1-.3-2.5-1-3.8-2.1-1.2-1-2.4-2.3-3.1-3.5-.6-1.1-1-2.2-.9-3.1.1-.6.3-1.2.7-1.6Z"/></svg><span>WhatsApp</span></a>');
   }
 
+  function renderEquipmentButtons() {
+    const section = document.getElementById("equipment");
+    if (!section || section.dataset.autenticButtons) return;
+    const titles = section.querySelectorAll("h3");
+    if (!titles.length) return;
+    section.dataset.autenticButtons = "true";
+    titles.forEach(function (title) {
+      const name = title.textContent.trim();
+      const text = encodeURIComponent("Olá! Gostaria de um orçamento de locação: " + name + ".");
+      const link = document.createElement("a");
+      link.className = "autentic-equipment-cta";
+      link.href = "https://wa.me/5592995047888?text=" + text;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Pedir orçamento";
+      link.setAttribute("aria-label", "Pedir orçamento de locação: " + name);
+      title.parentElement.appendChild(link);
+    });
+  }
+
+  function mergeMissionVision() {
+    const about = document.getElementById("about");
+    const section = about && about.nextElementSibling;
+    if (!section || about.dataset.autenticMission) return;
+    if (!/Missão/.test(section.textContent) || !/Visão/.test(section.textContent)) return;
+    const grid = section.querySelector(".grid");
+    const inner = about.querySelector(".container") || about;
+    if (!grid) return;
+    about.dataset.autenticMission = "true";
+    grid.classList.add("autentic-mission-grid");
+    inner.appendChild(grid);
+    section.remove();
+  }
+
   function apply() {
     const servicesSection = document.getElementById("services");
     const projectsSection = document.getElementById("projects");
@@ -146,6 +199,8 @@
     }
     renderCreaBadge();
     renderWhatsapp();
+    renderEquipmentButtons();
+    mergeMissionVision();
     if (window.location.hash === "#services" || window.location.hash === "#projects") {
       window.setTimeout(function () {
         const target = document.getElementById(window.location.hash.slice(1));
