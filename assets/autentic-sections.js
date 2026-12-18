@@ -224,6 +224,21 @@
     }
   }
 
+  function renderPrivacy() {
+    const footer = document.querySelector("footer");
+    if (footer && !footer.querySelector(".autentic-privacy-link")) {
+      const rights = Array.from(footer.querySelectorAll("p, span, div")).find(function (el) {
+        return el.children.length === 0 && /direitos reservados/i.test(el.textContent);
+      });
+      if (rights) rights.insertAdjacentHTML("beforeend", ' <a class="autentic-privacy-link" href="/privacidade.html">Política de Privacidade</a>');
+    }
+    const contact = document.getElementById("contact");
+    const button = contact && Array.from(contact.querySelectorAll("button")).find(function (b) { return /whatsapp/i.test(b.textContent); });
+    if (button && !contact.querySelector(".autentic-form-privacy")) {
+      button.insertAdjacentHTML("afterend", '<p class="autentic-form-privacy">Seus dados são usados só para responder ao seu contato. <a href="/privacidade.html">Política de Privacidade</a></p>');
+    }
+  }
+
   function apply() {
     const servicesSection = document.getElementById("services");
     const projectsSection = document.getElementById("projects");
@@ -239,6 +254,7 @@
     renderTrustBand();
     renderCreaBadge();
     renderInstagram();
+    renderPrivacy();
     renderWhatsapp();
     renderEquipmentButtons();
     mergeMissionVision();
