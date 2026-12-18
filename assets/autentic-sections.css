@@ -555,3 +555,27 @@ body { font-family: "Montserrat", sans-serif; }
   .autentic-trust-grid { grid-template-columns: 1fr; }
   .autentic-trust-title { font-size: 1.1rem; }
 }
+
+/* Instagram (rodapé e Contato) */
+.autentic-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  color: #F2F2F2;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.autentic-instagram-link:hover { color: #989898; }
+.autentic-instagram-link svg,
+.autentic-instagram-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.autentic-instagram-link svg .dot,
+.autentic-instagram-icon svg .dot { fill: currentColor; stroke: none; }
+.autentic-instagram-icon { color: var(--primary, #586844); }
+.autentic-instagram-icon svg { width: 1.5rem; height: 1.5rem; display: block; }
