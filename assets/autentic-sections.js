@@ -230,7 +230,7 @@
       const rights = Array.from(footer.querySelectorAll("p, span, div")).find(function (el) {
         return el.children.length === 0 && /direitos reservados/i.test(el.textContent);
       });
-      if (rights) rights.insertAdjacentHTML("beforeend", ' <a class="autentic-privacy-link" href="/privacidade.html">Política de Privacidade</a>');
+      if (rights) rights.insertAdjacentHTML("beforeend", ' <a class="autentic-privacy-link" href="/privacidade.html">Política de Privacidade</a> <a class="autentic-privacy-link autentic-cookie-settings" href="#cookies">Preferências de cookies</a>');
     }
     const contact = document.getElementById("contact");
     const button = contact && Array.from(contact.querySelectorAll("button")).find(function (b) { return /whatsapp/i.test(b.textContent); });
