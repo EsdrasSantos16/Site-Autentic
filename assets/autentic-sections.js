@@ -190,16 +190,17 @@
     if (!projects || document.querySelector(".autentic-trust-band")) return;
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const items = [
-      ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M3 10h18"/></svg>', "Prefeituras", "Pavimentação, drenagem e obras públicas"],
+      ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M3 10h18"/></svg>', "Órgãos públicos", "Pavimentação, drenagem e obras públicas"],
       ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V8h8v13M14 12h4v9M9 11h2M9 15h2M6 8l4-4 4 4"/></svg>', "Construtoras", "Locação de máquinas e execução de etapas da obra"],
-      [pin, "Amazonas e Roraima", "Obras em Manaus, Autazes e Boa Vista"]
+      ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V11l7-6 7 6v10M10 21v-5h4v5"/></svg>', "Empresas e particulares", "Obras civis, reformas, pisos e acabamento"]
     ];
     const band = document.createElement("section");
     band.className = "autentic-trust-band";
     band.setAttribute("aria-label", "Quem atendemos");
     band.innerHTML =
       '<div class="autentic-section-inner">' +
-        '<p class="autentic-trust-title">Atendemos prefeituras e construtoras no Amazonas e em Roraima</p>' +
+        '<p class="autentic-trust-title">Atendemos todo o Amazonas e Roraima</p>' +
+        '<p class="autentic-trust-sub">' + pin + 'Com base em Manaus, levamos equipe e máquinas até a sua obra</p>' +
         '<div class="autentic-trust-grid">' +
           items.map(function (item) {
             return '<div class="autentic-trust-item"><span class="autentic-trust-icon">' + item[0] + '</span><span><strong>' + item[1] + '</strong><small>' + item[2] + '</small></span></div>';

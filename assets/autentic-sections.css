@@ -501,9 +501,20 @@ body { font-family: "Montserrat", sans-serif; }
   text-align: center;
   font-size: 1.25rem;
   font-weight: 600;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto .5rem;
   max-width: 46rem;
   line-height: 1.35;
+}
+.autentic-trust-sub {
+  text-align: center;
+  color: rgba(242, 242, 242, .8);
+  font-size: .95rem;
+  margin: 0 auto 1.75rem;
+}
+.autentic-trust-sub svg {
+  width: 1rem; height: 1rem;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  display: inline-block; vertical-align: -.15rem; margin-right: .35rem;
 }
 .autentic-trust-grid {
   display: grid;
