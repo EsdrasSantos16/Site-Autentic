@@ -579,3 +579,9 @@ body { font-family: "Montserrat", sans-serif; }
 .autentic-instagram-icon svg .dot { fill: currentColor; stroke: none; }
 .autentic-instagram-icon { color: var(--primary, #586844); }
 .autentic-instagram-icon svg { width: 1.5rem; height: 1.5rem; display: block; }
+
+/* LGPD */
+.autentic-privacy-link { color: inherit; text-decoration: underline; margin-left: .35rem; white-space: nowrap; }
+.autentic-privacy-link:hover { color: #F2F2F2; }
+.autentic-form-privacy { margin: .75rem 0 0; font-size: .78rem; color: #989898; text-align: center; line-height: 1.5; }
+.autentic-form-privacy a { color: inherit; text-decoration: underline; }
