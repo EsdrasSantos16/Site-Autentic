@@ -185,6 +185,30 @@
     section.remove();
   }
 
+  function renderTrustBand() {
+    const projects = document.getElementById("projects");
+    if (!projects || document.querySelector(".autentic-trust-band")) return;
+    const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    const items = [
+      ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M3 10h18"/></svg>', "Prefeituras", "Pavimentação, drenagem e obras públicas"],
+      ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V8h8v13M14 12h4v9M9 11h2M9 15h2M6 8l4-4 4 4"/></svg>', "Construtoras", "Locação de máquinas e execução de etapas da obra"],
+      [pin, "Amazonas e Roraima", "Obras em Manaus, Autazes e Boa Vista"]
+    ];
+    const band = document.createElement("section");
+    band.className = "autentic-trust-band";
+    band.setAttribute("aria-label", "Quem atendemos");
+    band.innerHTML =
+      '<div class="autentic-section-inner">' +
+        '<p class="autentic-trust-title">Atendemos prefeituras e construtoras no Amazonas e em Roraima</p>' +
+        '<div class="autentic-trust-grid">' +
+          items.map(function (item) {
+            return '<div class="autentic-trust-item"><span class="autentic-trust-icon">' + item[0] + '</span><span><strong>' + item[1] + '</strong><small>' + item[2] + '</small></span></div>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+    projects.parentNode.insertBefore(band, projects);
+  }
+
   function apply() {
     const servicesSection = document.getElementById("services");
     const projectsSection = document.getElementById("projects");
@@ -197,6 +221,7 @@
       renderProjects(projectsSection);
       projectsSection.dataset.autenticRedesigned = "true";
     }
+    renderTrustBand();
     renderCreaBadge();
     renderWhatsapp();
     renderEquipmentButtons();
