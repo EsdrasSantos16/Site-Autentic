@@ -210,6 +210,20 @@
     projects.parentNode.insertBefore(band, projects);
   }
 
+  const INSTAGRAM_URL = "https://www.instagram.com/autentic_north/";
+  const INSTAGRAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg>';
+
+  function renderInstagram() {
+    const contact = document.getElementById("contact");
+    const phone = contact && contact.querySelector('a[href^="tel:"]');
+    const row = phone && phone.closest(".flex.items-start");
+    if (row && !contact.querySelector(".autentic-instagram-row")) {
+      row.insertAdjacentHTML("afterend",
+        '<div class="flex items-start gap-4 autentic-instagram-row"><div class="p-3 bg-card border border-border shrink-0 autentic-instagram-icon">' + INSTAGRAM_ICON + '</div>' +
+        '<div><h4 class="font-bold text-lg mb-1">Instagram</h4><p class="text-muted-foreground"><a class="hover:text-primary transition-colors" href="' + INSTAGRAM_URL + '" target="_blank" rel="noopener noreferrer">@autentic_north</a></p></div></div>');
+    }
+  }
+
   function apply() {
     const servicesSection = document.getElementById("services");
     const projectsSection = document.getElementById("projects");
@@ -224,6 +238,7 @@
     }
     renderTrustBand();
     renderCreaBadge();
+    renderInstagram();
     renderWhatsapp();
     renderEquipmentButtons();
     mergeMissionVision();
