@@ -233,6 +233,26 @@
   margin: .55rem 0 1.1rem;
 }
 
+.autentic-project-card h3:has(+ .autentic-project-location) {
+  margin-bottom: .3rem;
+}
+
+.autentic-project-location {
+  color: #586844;
+  font-size: .85rem;
+  margin: 0 0 1.1rem;
+}
+.autentic-project-location::before {
+  content: "";
+  display: inline-block;
+  width: .55rem; height: .55rem;
+  margin-right: .4rem;
+  border: 2px solid #586844;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  vertical-align: .05rem;
+}
+
 footer.autentic-footer-redesign {
   background: #243525 !important;
   border-top-color: #586844 !important;
