@@ -454,3 +454,13 @@ body { font-family: "Montserrat", sans-serif; }
 /* Missão e Visão dentro de "Nossa empresa" */
 .autentic-mission-grid { margin-top: 4rem; }
 @media (max-width: 767px) { .autentic-mission-grid { margin-top: 3rem; gap: 1.5rem !important; } .autentic-mission-grid > div { padding: 1.75rem !important; } }
+
+/* Topo no celular: texto sobre fundo verde e a foto inteira logo abaixo, sem cortar a máquina */
+@media (max-width: 767px) {
+  #home { min-height: 0 !important; align-items: flex-start !important; padding-top: 7rem !important; padding-bottom: calc(59vw + 1.5rem) !important; }
+  #home > .absolute.inset-0.z-0 { top: auto !important; height: 59vw; }
+  #home > .absolute.inset-0.z-0 > .bg-gradient-to-r { background: linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--background) / 0) 22%); }
+  #home > .absolute.inset-0.z-0 > .bg-background\/40 { display: none; }
+  #home > .absolute.inset-0.z-0::after { opacity: .2; }
+  #home > .absolute.inset-0.z-0 img { object-position: center; filter: none; }
+}
