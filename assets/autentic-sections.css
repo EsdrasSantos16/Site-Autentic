@@ -383,3 +383,17 @@ footer.autentic-footer-redesign .border-t {
   nav.fixed > .container > .md\:flex { gap: 1.25rem; }
   nav.fixed > .container > div:first-child img { height: 2rem; }
 }
+
+/* Frase "A cada projeto executado..." não cobre mais a foto da seção Empresa */
+.autentic-quote-box { bottom: -7rem !important; left: -2.5rem !important; }
+@media (max-width: 767px) {
+  .autentic-quote-box {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 1rem 0 0 0;
+    max-width: none !important;
+    padding: 1.5rem !important;
+  }
+  div:has(> .autentic-quote-box) > .bg-primary { display: none; }
+}
