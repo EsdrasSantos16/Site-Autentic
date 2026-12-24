@@ -55,7 +55,7 @@
     document.body.appendChild(b);
   }
 
-  window.autenticCookies = { open: showBanner };
+  window.autenticCookies = { open: showBanner, track: track };
 
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest && ev.target.closest("a, button");
@@ -75,8 +75,6 @@
       track("clique_instagram");
     } else if (/BAIXAR CAT[AÁ]LOGO/i.test(text) || /catalogo-autentic-north\.pdf/.test(href)) {
       track("download_catalogo");
-    } else if (el.tagName === "BUTTON" && /ENVIAR MENSAGEM VIA WHATSAPP/i.test(text)) {
-      track("clique_whatsapp", { origem: "formulario" });
     }
   }, true);
 
