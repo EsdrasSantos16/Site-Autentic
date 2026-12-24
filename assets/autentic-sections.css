@@ -624,3 +624,8 @@ body { font-family: "Montserrat", sans-serif; }
   .autentic-cookie-banner { flex-direction: column; align-items: stretch; bottom: .75rem; }
   .autentic-cookie-actions button { flex: 1; }
 }
+
+/* Mini currículo da equipe */
+.autentic-team-bio { list-style: none; margin: .75rem 0 0; padding: .75rem 0 0; border-top: 1px solid rgba(152, 152, 152, .25); }
+.autentic-team-bio li { position: relative; padding-left: .9rem; font-size: .85rem; line-height: 1.55; color: #b9bdb6; margin-bottom: .25rem; }
+.autentic-team-bio li::before { content: ""; position: absolute; left: 0; top: .6rem; width: .35rem; height: .35rem; background: #586844; }
