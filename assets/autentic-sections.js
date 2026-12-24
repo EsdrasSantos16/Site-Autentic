@@ -233,7 +233,7 @@
       if (rights) rights.insertAdjacentHTML("beforeend", ' <a class="autentic-privacy-link" href="/privacidade.html">Política de Privacidade</a> <a class="autentic-privacy-link autentic-cookie-settings" href="#cookies">Preferências de cookies</a>');
     }
     const contact = document.getElementById("contact");
-    const button = contact && Array.from(contact.querySelectorAll("button")).find(function (b) { return /whatsapp/i.test(b.textContent); });
+    const button = contact && contact.querySelector(".autentic-form-submit");
     if (button && !contact.querySelector(".autentic-form-privacy")) {
       button.insertAdjacentHTML("afterend", '<p class="autentic-form-privacy">Seus dados são usados só para responder ao seu contato. <a href="/privacidade.html">Política de Privacidade</a></p>');
     }
